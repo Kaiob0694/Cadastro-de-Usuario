@@ -2,7 +2,6 @@ const form = document.getElementById('cadastroForm');
 const campos = ["nome", "email", "cep", "logradouro", "bairro", "cidade", "uf"];
 const limparBtn = document.getElementById('limpar');
 
-// Carregar dados salvos do localStorage
 window.onload = () => {
   campos.forEach(campo => {
     if(localStorage.getItem(campo)) {
@@ -11,7 +10,6 @@ window.onload = () => {
   });
 };
 
-// Buscar endereço pelo CEP (ViaCEP)
 document.getElementById('cep').addEventListener('blur', async () => {
   let cep = document.getElementById('cep').value.replace(/\D/g, '');
   if(cep.length === 8){
@@ -32,7 +30,6 @@ document.getElementById('cep').addEventListener('blur', async () => {
   }
 });
 
-// Salvar dados no localStorage
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   campos.forEach(campo => {
@@ -41,7 +38,6 @@ form.addEventListener('submit', (e) => {
   alert("Cadastro salvo com sucesso!");
 });
 
-// Limpar dados
 limparBtn.addEventListener('click', () => {
   campos.forEach(campo => {
     document.getElementById(campo).value = "";
